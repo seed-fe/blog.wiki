@@ -9,3 +9,7 @@
 引入bootstrap后的样式：
 
 ![bootstrap样式](https://github.com/seed-fe/blog/blob/final/public/images/N_blog_bootstrap_style.PNG)
+
+* viewport元标签
+
+* cdn
