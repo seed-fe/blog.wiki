@@ -160,7 +160,10 @@
 `<div class="col-sm-3 col-sm-offset-1 blog-sidebar">`
 用于显示about、归档和标签的右边栏
 
-有了这些组件，基本可以直接拿来用了，不过还有一些值得改进的地方，首先它本身的顶部导航条不是固定在顶部的，而且没有针对对小屏幕优化，而bootstrap提供了在移动设备上可折叠（并且可开可关）的[导航条](http://v3.bootcss.com/components/#navbar)，且在视口（viewport）宽度增加时逐渐变为水平展开模式。为了在对模板进行一些调整，在public/stylesheets/路径下新建style.css文件用来写自己的样式，这里我发现了一个小技巧，就是学习和开发阶段可以先用未压缩的bootstrap.css文件，这样可以在firebug里快速定位某个元素的样式在css源码的什么位置，这样有助于学习源码和更准确地进行样式覆盖。
+有了这些组件，基本可以直接拿来用了，不过还有一些值得改进的地方:
+
+### 导航条
+首先它本身的顶部导航条不是固定在顶部的，而且没有针对对小屏幕优化，而bootstrap提供了在移动设备上可折叠（并且可开可关）的[导航条](http://v3.bootcss.com/components/#navbar)，且在视口（viewport）宽度增加时逐渐变为水平展开模式。为了在对模板进行一些调整，在public/stylesheets/路径下新建style.css文件用来写自己的样式，这里我发现了一个小技巧，就是学习和开发阶段可以先用未压缩的bootstrap.css文件，这样可以在firebug里快速定位某个元素的样式在css源码的什么位置，这样有助于学习源码和更准确地进行样式覆盖。
 
 为了配合模板整体的蓝白色调，导航栏部分的配色参考知乎的导航栏，把导航栏背景色设为`linear-gradient(to bottom, #086ed5, #055db5)`，在竖直方向上有一个渐变，看起来有一点立体感，为了让导航条内的文字显示更清楚，在style.css内把导航条内字体颜色设置为更浅的白灰色`#cdddeb`，并且设置导航条内链接在hover状态下字体白色。
 
@@ -229,4 +232,40 @@
 
   这里注意我把原始项目主页的路由由‘/’改为了‘/index’，否则`window.location.href.indexOf(links[i].href)!=-1`这一判断条件对主页链接会一直成立，‘主页’链接会一直突出显示。
 
-1. 
+1. 用带按钮的输入框组件改造了search输入框
+
+  个人感觉原项目里的search输入框不够明显，这里应用用bootstrap的[带按钮的输入框](http://v3.bootcss.com/components/#input-groups-buttons)组件。为了在导航条内良好显示，要把输入框包裹在form元素里，给form元素添加`.navbar-form`类可以使其在导航条内呈现很好的垂直对齐，并在较窄的视口（viewport）中呈现折叠状态，添加`navbar-right`类可以使其出现在导航条右侧。
+
+  ```
+  <form class="navbar-form navbar-right" role="search" action='/search' method="get">
+      	<div class="input-group">
+      	  <label for="search" class="sr-only">搜索文章</label>
+	      <input id="search" type="text" name="keyword" class="form-control" required placeholder="Search">
+	      <span class="input-group-btn">
+	        <button class="btn btn-default" type="submit">Go!</button>
+	      </span>
+    	</div>
+      </form>
+  ```
+
+### 文章显示
+
+原始项目中博客文章都是全文显示，且一页显示十篇文章，这样一页太长了，我把分页改为五篇文章分页，这个只需把index.js里的几个10改成5就行了；把每篇文章显示区固定为200px高，超出部分用隐藏，在文章显示区域的下方加上省略号和显示全文的链接（和文章标题为相同，指向单一文章页）
+
+```
+.blog-post .post-main{
+  /*height为line-height的整数倍，做到整行显示*/
+  height: 200px;
+  line-height: 25px;
+  /*超出高度部分隐藏*/
+  overflow-y: hidden;
+  margin-bottom: 10px;
+}
+
+/* 文章下的省略号 */
+.blog-post .elli{font-size: 20px;}
+```
+
+### 表单改造
+
+既然应用了bootstrap，就直接用bootstrap的表单样式。注册和登录的表单放到表单验证的部分来讲，项目里其他的表单主要是发表文章、编辑文章和评论
