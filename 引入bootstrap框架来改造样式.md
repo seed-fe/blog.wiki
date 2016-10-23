@@ -151,4 +151,82 @@
  - 使用百分比宽度，让内容宽度平滑渐变。
  - 使用媒体查询，在不同尺寸的设备上应用不同类的预定义列，从而让排版更灵活地适配屏幕尺寸
 
+## bootstrap在项目中的应用
+了解了bootstrap的基本布局思想，就可以在自己的项目中运用了，bootstrap还对很多其他html元素设置了样式，还有下拉菜单、导航等组件，这些可以在用到的时候再去官方文档查询具体用法。这个项目里我主要参考了官方文档中提供的[博客模板](http://v3.bootcss.com/examples/blog/)，这个模板提供了顶部导航栏，翻页、页脚等基本组件，其核心是一个双栏布局：
 
+`<div class="col-sm-8 blog-main">`
+用于显示博客文章的主栏
+
+`<div class="col-sm-3 col-sm-offset-1 blog-sidebar">`
+用于显示about、归档和标签的右边栏
+
+有了这些组件，基本可以直接拿来用了，不过还有一些值得改进的地方，首先它本身的顶部导航条不是固定在顶部的，而且没有针对对小屏幕优化，而bootstrap提供了在移动设备上可折叠（并且可开可关）的[导航条](http://v3.bootcss.com/components/#navbar)，且在视口（viewport）宽度增加时逐渐变为水平展开模式。为了在对模板进行一些调整，在public/stylesheets/路径下新建style.css文件用来写自己的样式，这里我发现了一个小技巧，就是学习和开发阶段可以先用未压缩的bootstrap.css文件，这样可以在firebug里快速定位某个元素的样式在css源码的什么位置，这样有助于学习源码和更准确地进行样式覆盖。
+
+为了配合模板整体的蓝白色调，导航栏部分的配色参考知乎的导航栏，把导航栏背景色设为`linear-gradient(to bottom, #086ed5, #055db5)`，在竖直方向上有一个渐变，看起来有一点立体感，为了让导航条内的文字显示更清楚，在style.css内把导航条内字体颜色设置为更浅的白灰色`#cdddeb`，并且设置导航条内链接在hover状态下字体白色。
+
+```
+/* 导航条背景色, rgba的a代表透明度，从0.0到1.0对应全透明到全不透明 */
+.navbar{
+  background: rgba(0, 0, 0, 0) linear-gradient(to bottom, #086ed5, #055db5) repeat scroll 0 0;
+}
+/* 覆盖导航项a元素在hover和focus状态下的背景色和字体色 */
+.navbar-brand:hover,
+.navbar-brand:focus,
+.nav > li > a:hover,
+.nav > li > a:focus{
+  /*继承.navbar的背景色，覆盖bootstrap的设置*/
+  background-color: inherit;
+  /*白色相对灰色突出*/
+  color: #fff;
+}
+/* 导航条内字体颜色 */
+.navbar-nav > li > a {
+  /*更浅的灰色，在蓝色背景下相对深灰色更突出*/
+    color: #cdddeb;
+}
+.navbar-brand{color: #cdddeb;}
+```
+
+这里的导航部分和原始项目有些不一样的地方：
+
+1. 添加了一个定位到登录用户全部文章页的导航链接项，并且斜体加粗显示：
+
+  `<li><a title="访问你的文章页" href="/u/<%= user.name%>" id="nav_username">Hi, <%= user.name %> !</a></li>`
+
+  ```
+  /*  导航条上显示用户名的部分 */
+  #nav_username{font-style: italic; font-weight: bold;}
+  ```
+
+1. 导航条上当前页面导航链接突出显示，让用户知道自己“现在在这里”
+  
+  这里在style.css中为包含导航链接的li元素添加一个active类，使其背景颜色更深，突出显示
+
+  ```
+  /* active类的字体颜色为白色，背景色为更深的蓝色，以突出选中的导航项 */
+  .navbar-nav > .active > a, .navbar-nav > .active > a:hover, .navbar-nav > .active > a:focus {
+    /*参考了知乎*/
+      background-color: #259;
+  }
+  ```
+
+  然后用js动态添加这个active类，既然为了使用bootstrap已经引入了jQuery，这里为了方便，我就用了jQuery，在/public/javascripts/路径下创建script.js，然后添加下面这个函数，并在页面加载后调用
+
+  ```
+  // 给导航栏动态添加active类
+  function highlight () {
+	// 关于子元素的选择，'>'只选择直接子元素，' '选择所有满足条件的子元素
+	var links = $('#bs-example-navbar-collapse-1 a');
+	for (var i = 0; i < links.length; i++) {
+		if (window.location.href.indexOf(links[i].href)!=-1) {
+			// console.log(i);
+			// 这里不能写成links[i].parent，会提示parent is not a function，因为links[i]是一个dom元素，$(links[i])才是一个jQuery object
+			$(links[i]).parent().addClass('active');
+		}
+	}
+  }
+  ```
+
+  这里注意我把原始项目主页的路由由‘/’改为了‘/index’，否则`window.location.href.indexOf(links[i].href)!=-1`这一判断条件对主页链接会一直成立，‘主页’链接会一直突出显示。
+
+1. 
