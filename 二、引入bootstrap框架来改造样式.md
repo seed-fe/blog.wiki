@@ -11,7 +11,7 @@
 ![bootstrap样式](https://github.com/seed-fe/blog/blob/final/public/images/N_blog_bootstrap_style.PNG)
 
 ## Bootstrap的基本使用
-在没有学过LESS和SASS的情况下，我在开发阶段是直接下载编译并压缩后的 CSS、JavaScript文件使用，实际上线用到生产环境中后，为了优化文件加载速度，可以用CDN，关于CDN的概念和优势我总结了一下，放在了慕课网的一篇手记中[CDN——到底用还是不用？](http://www.imooc.com/article/13673)
+在没有学过LESS和SASS的情况下，我在开发阶段是直接下载编译并压缩后的 CSS、JavaScript文件使用，如果要学习源码和更准确地进行样式的覆盖，可以先用未压缩的bootstrap.css文件，这样可以在firebug里快速定位某个元素的样式在css源码的什么位置。实际上线用到生产环境中后，为了优化文件加载速度，可以用CDN，关于CDN的概念和优势我总结了一下，放在了慕课网的一篇手记中[CDN——到底用还是不用？](http://www.imooc.com/article/13673)
 ## Bootstrap基本知识
 1. HTML5 文档类型
 
@@ -163,7 +163,7 @@
 有了这些组件，基本可以直接拿来用了，不过还有一些值得改进的地方:
 
 ### 导航条
-首先它本身的顶部导航条不是固定在顶部的，而且没有针对对小屏幕优化，而bootstrap提供了在移动设备上可折叠（并且可开可关）的[导航条](http://v3.bootcss.com/components/#navbar)，且在视口（viewport）宽度增加时逐渐变为水平展开模式。为了在对模板进行一些调整，在public/stylesheets/路径下新建style.css文件用来写自己的样式，这里我发现了一个小技巧，就是学习和开发阶段可以先用未压缩的bootstrap.css文件，这样可以在firebug里快速定位某个元素的样式在css源码的什么位置，这样有助于学习源码和更准确地进行样式覆盖。
+首先它本身的顶部导航条不是固定在顶部的，而且没有针对对小屏幕优化，而bootstrap提供了在移动设备上可折叠（并且可开可关）的[导航条](http://v3.bootcss.com/components/#navbar)，且在视口（viewport）宽度增加时逐渐变为水平展开模式。为了在对模板进行一些调整，在public/stylesheets/路径下新建style.css文件用来写自己的样式。
 
 为了配合模板整体的蓝白色调，导航栏部分的配色参考知乎的导航栏，把导航栏背景色设为`linear-gradient(to bottom, #086ed5, #055db5)`，在竖直方向上有一个渐变，看起来有一点立体感，为了让导航条内的文字显示更清楚，在style.css内把导航条内字体颜色设置为更浅的白灰色`#cdddeb`，并且设置导航条内链接在hover状态下字体白色。
 
