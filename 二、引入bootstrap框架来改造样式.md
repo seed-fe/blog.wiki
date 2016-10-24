@@ -266,10 +266,26 @@
 .blog-post .elli{font-size: 20px;}
 ```
 
+文章的标签的显示也直接用bootstrap的[标签组件](http://v3.bootcss.com/components/#labels)，给相应的a元素加上`label`和`label-success`类。
+
 ### 表单改造
 
-既然应用了bootstrap，就直接用bootstrap的[表单样式](http://v3.bootcss.com/css/#forms)。注册和登录的表单放到表单验证的部分来讲，项目里其他的表单主要是发表文章、编辑文章和评论，发表文章和编辑文章的表单时类似的， 将 label 元素和前面input和textarea等控件包裹在 .form-group 中可以获得最好的排列。这里注意，输入三个tags的标签比较小，我让它们水平排列，就需要额外添加样式：
+既然应用了bootstrap，就直接用bootstrap的[表单样式](http://v3.bootcss.com/css/#forms)。注册和登录的表单放到表单验证的部分来讲，项目里其他的表单主要是发表文章、编辑文章和评论，这些表单的改造方式都相同类似的， 将 label 元素和前面input和textarea等控件包裹在 .form-group 中可以获得bootstrap设定好的排列。这里注意，发表文章和编辑文章的表单中输入三个tags的标签比较小，我让它们水平排列，就需要额外添加样式覆盖：
 
 ```
-
+/* 让输入标签的控件内联 */
+.label-tags{
+  /*设为块级元素显示，后面的浮动元素会换行，否则label是内联元素，后面的浮动元素会跑到同一行来*/
+  display: block;
+}
+.form-group .tags{
+  /*让三个输入框在同一行排列*/
+  float: left;
+  width: 33.333%;
+  margin-bottom: 5px;
+}
 ```
+
+
+***
+以上总结了一下项目主体中用bootstrap进行样式改造的地方，下一部分会讲一下注册登录页的设计，以及用jQuery validation plugin进行表单验证。
