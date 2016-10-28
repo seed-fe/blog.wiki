@@ -160,12 +160,12 @@
 `<div class="col-sm-3 col-sm-offset-1 blog-sidebar">`
 用于显示about、归档和标签的右边栏
 
-有了这些组件，基本可以直接拿来用了，不过还有一些值得改进的地方:
+有了这些组件，这个博客模板基本可以直接拿来用了，不过还有一些值得改进的地方:
 
 ### 导航条
-首先它本身的顶部导航条不是固定在顶部的，而且没有针对对小屏幕优化，而bootstrap提供了在移动设备上可折叠（并且可开可关）的[导航条](http://v3.bootcss.com/components/#navbar)，且在视口（viewport）宽度增加时逐渐变为水平展开模式。为了在对模板进行一些调整，在public/stylesheets/路径下新建style.css文件用来写自己的样式。
+首先这个博客模板本身的顶部导航条不是固定在顶部的，而且没有针对对小屏幕优化，而bootstrap提供了在移动设备上可折叠（并且可开可关）的[导航条](http://v3.bootcss.com/components/#navbar)，且在视口（viewport）宽度增加时逐渐变为水平展开模式。为了在对模板进行一些调整，在public/stylesheets/路径下新建style.css文件用来写自己的样式。
 
-为了配合模板整体的蓝白色调，导航栏部分的配色参考知乎的导航栏，把导航栏背景色设为`linear-gradient(to bottom, #086ed5, #055db5)`，在竖直方向上有一个渐变，看起来有一点立体感，为了让导航条内的文字显示更清楚，在style.css内把导航条内字体颜色设置为更浅的白灰色`#cdddeb`，并且设置导航条内链接在hover状态下字体白色。
+为了配合模板整体的蓝白色调，导航栏部分的配色参考知乎的导航栏，去掉默认的navbar-default类，把导航栏背景色设为`linear-gradient(to bottom, #086ed5, #055db5)`，在竖直方向上有一个渐变，看起来有一点立体感，为了让导航条内的文字显示更清楚，在style.css内把导航条内字体颜色设置为更浅的白灰色`#cdddeb`，并且设置导航条内链接在hover状态下字体白色。
 
 ```
 /* 导航条背景色, rgba的a代表透明度，从0.0到1.0对应全透明到全不透明 */
@@ -188,6 +188,18 @@
     color: #cdddeb;
 }
 .navbar-brand{color: #cdddeb;}
+```
+
+要使导航条页面折叠时，toggle按钮正常显示，也需要增加一些样式设置：
+
+```
+/* 导航条按钮，由于去掉了导航条的navbar-default 类，这里要自己设置导航条按钮的样式，参照导航条部分其他链接的配色来设置 */
+.navbar-toggle{border-color: #cdddeb;}
+.navbar-toggle .icon-bar{background-color: #cdddeb;}
+.navbar-toggle:hover,
+.navbar-toggle:focus{
+  background-color: #259;
+}
 ```
 
 这里的导航部分和原始项目有些不一样的地方：
