@@ -35,7 +35,7 @@
   }	
   ```
   
-  这样只有content不为null才执行，再打开文章页就不报错了。那么content为什么会为null呢，我仔细检查代码，在index.js的329行可以看到：`content: req.body.content`，所以这个content是从表单发送的post请求得来的，接着我又看comment.ejs模板文件中发表评论部分的表单，原来是评论内容的那个textarea的name属性写成了post，这应该是在用bootstrap改造的过程中把发表文章的表单复制过来修改过程中的疏忽，怪不得之前没有遇到这个bug。
+  这样只有content不为null才执行，再打开文章页就不报错了。那么content为什么会为null呢，我仔细检查代码，在index.js的329行可以看到：`content: req.body.content`，所以这个content是从表单发送的post请求得来的，接着我又看comment.ejs模板文件中发表评论部分的表单，原来是评论内容的那个textarea的name属性写成了post，这应该是在用bootstrap改造的过程中把发表文章的表单复制过来修改过程中的疏忽，应该吧name属性的值改为content，之前是对的，怪不得之前没有遇到这个bug。
   
 ## 前端
 
