@@ -91,37 +91,54 @@ http是HyperText Transfer Protocol的缩写，也称为超文本传输协议，�
 
 ## http消息的结构
 
-先看request消息的结构：
-
-* Method | path to resource | http/version number
-
-* Header name 1: value
-  
-  Header name 2: value
-  
+### request消息的结构
+```
+Method | path to resource | http/version number
+-----------------------------------------------
+Header name 1: value 
+Header name 2: value
   ...
+-----------------------------------------------
 
-
-* request body(optional)
-
+-----------------------------------------------
+request body(optional)
+```
 可以看到http请求分为三个部分：
 * 第一部分是request line，包括请求的方法Method（GET/POST）、请求资源的路径path to resource（对应后端路由部分定义的路径）和http协议的版本号。
 * 第二部分是request header请求头
 * 第三部分是request body请求体，当使用GET方法发送请求的时候，请求体是空的
 
+### response消息的结构
+```
+http/version number | status code | message
+-----------------------------------------------
+Header name 1: value
+header name 2: value
+...
+-----------------------------------------------
+
+-----------------------------------------------
+response body(optional)
+```
+可以看到http响应也分为三个部分：
+* 第一部分是response line，包括http协议版本号，响应状态码和响应状态消息
+* 第二部分是response header响应头
+* 第三部分是响应体
+
 还是以这个项目为实例来看看具体的http请求是怎样的，这里要用到fiddler这个web调试工具，当然firebug也足够了。
 
-打开项目主页，在fiddler的Inspectors tab下以Raw的方式可以看到完整的Request的消息：
+打开项目主页，在fiddler的Inspectors tab下以Raw的方式可以看到完整的Request和Response消息：
 
 ```
 GET http://demo-bootstrap-blog.herokuapp.com/ HTTP/1.1
+-----------------------------------------------
 Host: demo-bootstrap-blog.herokuapp.com
 User-Agent: Mozilla/5.0 (Windows NT 10.0; rv:49.0) Gecko/20100101 Firefox/49.0
 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8
 Accept-Language: zh-CN,zh;q=0.8,en-US;q=0.5,en;q=0.3
 Accept-Encoding: gzip, deflate
-Cookie: connect.sid=s%3AExTE_V2QsdNrWOfIYROIguNUafxmkKnv.QakpEGobeZwn49QzFjYVruNuPZ5FymbZKjDxIziRdqc
-Connection: keep-aliv
+Cookie: connect.sid=s%3AjmSn4Kj6_JgGbVHrlzErYY_Z0deJ-vN7.sIoDv8fCqGfOr4O5o7q%2BZrCC0MaPiyX5q%2BPUIGU5Bxs
+Connection: keep-alive
 Upgrade-Insecure-Requests: 1
 Pragma: no-cache
 Cache-Control: no-cache
@@ -129,6 +146,29 @@ Cache-Control: no-cache
 
 这里因为是GET请求，所以只有request line 和request header部分。
 
+```
+HTTP/1.1 200 OK
+-----------------------------------------------
+Server: Cowboy
+Connection: keep-alive
+X-Powered-By: Express
+Content-Type: text/html; charset=utf-8
+Content-Length: 5780
+Etag: W/"1694-tmfktg3QbjE3Ve+kl9Epsw"
+Date: Mon, 07 Nov 2016 08:00:10 GMT
+Via: 1.1 vegur
+-----------------------------------------------
+
+-----------------------------------------------
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+<meta charset="UTF-8" />
+...
+</body>
+</html>
+```
+这里响应的状态码是200、状态消息是ok，响应体的内容是页面html（比较长，这里就省略了）。
 ## GET和POST的区别
 
 GET和POST是我们最常用的两种请求方法，它们有几点不同：
@@ -138,11 +178,32 @@ GET和POST是我们最常用的两种请求方法，它们有几点不同：
 * 在express框架中，对于GET请求的参数'?xxxx=',使用`req.query.xxxxx`方法获得；对于POST请求的参数，使用`req.body.xxxxx`方法获得
 * GET方式提交数据，会带来安全问题，比如一个登录页面，通过GET方式提交数据时，用户名和密码将出现在URL上，如果页面可以被缓存或者其他人可以访问这台机器，就可以从历史记录获得该用户的账号和密码。
 
-## http请求头详解
+## http响应状态码
+状态码主要用来表示响应的状态，根据状态码可以判断响应是否如预期。
 
-使用Fiddler 能很方便的查看Reques header, 点击Inspectors tab ->Request tab-> headers
+HTTP/1.1中定义了5类状态码， 状态码由三位数字组成，第一个数字定义了响应的类别
 
-```
+1XX 提示信息 - 表示请求已被成功接收，继续处理
+
+2XX 成功 - 表示请求已被成功接收，理解，接受
+
+3XX 重定向 - 要完成请求必须进行更进一步的处理
+
+4XX 客户端错误 - 请求有语法错误或请求无法实现
+
+5XX 服务器端错误 - 服务器未能实现合法的请求
+
+状态码有很多，不过一开始只需要掌握一些比较常见的：
+* **200 ok**：  最常见的就是成功响应状态码200了， 这表明该请求被成功地完成，所请求的资源发送回客户端。上面打开项目主页的实例中就是200
+* **304 not modified**：  假如我们打开主页后在浏览器中刷新，就会看到响应的状态码变成了304，这代表之前响应的html文档已经被缓存了，服务器端相同的文档没有变化，可以继续使用缓存的文档，因此304响应没有response body部分
+* **302 found**：  重定向，新的URL会在response 中的Location中返回，浏览器将会自动使用新的URL发出新的Request，假如我们在登录页提交登录表单发送一个post请求进行登录，就会得到一个302响应并且重定向到/index路径下
+* **404 not found**:  请求资源不存在（输错了URL，或者服务器端现在没有这个页面了）
+* **500 Internal Server Error**：  服务器发生了不可预期的错误，这个一般在会在服务器的程序码出错时发生
+
+## http请求头和响应头详解
+request line和response line部分给出的只是请求和响应最最基本的信息，我们还需要了解请求头和响应头部分的内容
+使用Fiddler 能很方便的查看Request（Response） header, 点击Inspectors tab ->Request（Response） tab-> headers
+
 
 
 http消息的结构，fiddler……
