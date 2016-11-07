@@ -85,9 +85,65 @@ url可以说是我们访问网页的起点，那从打开浏览器输入上面�
 
 前面讲到了从输入url到看到网页的整个过程，这实际上也是从发送http请求到接收到http响应的过程中在更底层所发生的事，在这么多互联网协议中，我们前端工程师接触最多的就是应用层的浏览器程序和应用层的http协议，所以，对http协议有必要深入学习了解。
 
-http是HyperText Transfer Protocol的缩写，也称为超文本传输协议，最初的版本只能用来传输html文件，现在则可以传输包括传输文字、图像、视频和二进制文件的所有内容。
+http是HyperText Transfer Protocol的缩写，也称为超文本传输协议，最初的版本只能用来传输html文件，现在则可以传输包括文字、图像、视频和二进制文件的所有内容。
 
 > HTTP客户端（这里就是我们的浏览器）发起一个请求，创建一个到服务器指定端口（默认是80端口）的TCP连接。HTTP服务器则在那个端口监听客户端的请求。一旦收到请求，服务器会向客户端返回一个状态，比如"HTTP/1.1 200 OK"，以及返回的内容，如请求的文件、错误消息、或者其它信息。
+
+## http消息的结构
+
+先看request消息的结构：
+
+* Method | path to resource | http/version number
+
+* Header name 1: value
+  
+  Header name 2: value
+  
+  ...
+
+
+* request body(optional)
+
+可以看到http请求分为三个部分：
+* 第一部分是request line，包括请求的方法Method（GET/POST）、请求资源的路径path to resource（对应后端路由部分定义的路径）和http协议的版本号。
+* 第二部分是request header请求头
+* 第三部分是request body请求体，当使用GET方法发送请求的时候，请求体是空的
+
+还是以这个项目为实例来看看具体的http请求是怎样的，这里要用到fiddler这个web调试工具，当然firebug也足够了。
+
+打开项目主页，在fiddler的Inspectors tab下以Raw的方式可以看到完整的Request的消息：
+
+```
+GET http://demo-bootstrap-blog.herokuapp.com/ HTTP/1.1
+Host: demo-bootstrap-blog.herokuapp.com
+User-Agent: Mozilla/5.0 (Windows NT 10.0; rv:49.0) Gecko/20100101 Firefox/49.0
+Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8
+Accept-Language: zh-CN,zh;q=0.8,en-US;q=0.5,en;q=0.3
+Accept-Encoding: gzip, deflate
+Cookie: connect.sid=s%3AExTE_V2QsdNrWOfIYROIguNUafxmkKnv.QakpEGobeZwn49QzFjYVruNuPZ5FymbZKjDxIziRdqc
+Connection: keep-aliv
+Upgrade-Insecure-Requests: 1
+Pragma: no-cache
+Cache-Control: no-cache
+```
+
+这里因为是GET请求，所以只有request line 和request header部分。
+
+## GET和POST的区别
+
+GET和POST是我们最常用的两种请求方法，它们有几点不同：
+
+* GET提交的数据会放在URL之后，以?分割URL和传输数据；POST方法是把提交的数据放在HTTP包的request body中。
+* GET提交的数据大小有限制（因为浏览器对URL的长度有限制），而POST方法提交的数据没有限制。
+* 在express框架中，对于GET请求的参数'?xxxx=',使用`req.query.xxxxx`方法获得；对于POST请求的参数，使用`req.body.xxxxx`方法获得
+* GET方式提交数据，会带来安全问题，比如一个登录页面，通过GET方式提交数据时，用户名和密码将出现在URL上，如果页面可以被缓存或者其他人可以访问这台机器，就可以从历史记录获得该用户的账号和密码。
+
+## http请求头详解
+
+使用Fiddler 能很方便的查看Reques header, 点击Inspectors tab ->Request tab-> headers
+
+```
+
 
 http消息的结构，fiddler……
 
@@ -118,3 +174,4 @@ http消息的结构，fiddler……
 1. [HTTP协议详解](http://www.kuqin.com/web/20121216/333944.html#source)
 1. [Windows netstat 查看端口、进程占用](http://ywsm.iteye.com/blog/510670)
 1. [OSI模型-wiki](https://zh.wikipedia.org/wiki/OSI%E6%A8%A1%E5%9E%8B)
+1. [Fiddler工具使用](http://www.imooc.com/learn/37)
