@@ -183,15 +183,15 @@ GET和POST是我们最常用的两种请求方法，它们有几点不同：
 
 HTTP/1.1中定义了5类状态码， 状态码由三位数字组成，第一个数字定义了响应的类别
 
-1XX 提示信息 - 表示请求已被成功接收，继续处理
+1XX 提示信息类 - 表示请求已被成功接收，继续处理
 
-2XX 成功 - 表示请求已被成功接收，理解，接受
+2XX 响应成功类 - 表示请求已被成功接收，理解，接受
 
-3XX 重定向 - 要完成请求必须进行更进一步的处理
+3XX 重定向类 - 要完成请求必须进行更进一步的处理
 
-4XX 客户端错误 - 请求有语法错误或请求无法实现
+4XX 客户端错误类 - 请求有语法错误或请求无法实现
 
-5XX 服务器端错误 - 服务器未能实现合法的请求
+5XX 服务器端错误类 - 服务器未能实现合法的请求
 
 状态码有很多，不过一开始只需要掌握一些比较常见的：
 * **200 ok**：  最常见的就是成功响应状态码200了， 这表明该请求被成功地完成，所请求的资源发送回客户端。上面打开项目主页的实例中就是200
@@ -203,8 +203,26 @@ HTTP/1.1中定义了5类状态码， 状态码由三位数字组成，第一个�
 ## http请求头和响应头详解
 request line和response line部分给出的只是请求和响应最最基本的信息，我们还需要了解请求头和响应头部分的内容。
 
-使用Fiddler 能很方便的查看Request（Response） header, 点击Inspectors tab ->Request（Response） tab-> headers可以看到分类整理过的头域，这里以上面提到过的刷新项目主页返回304响应的例子来一一讲解
+使用Fiddler 能很方便的查看Request（Response） header, 点击Inspectors tab ->Request（Response） tab-> headers可以看到分类整理过的头域。
 
+这里还是介绍一些常用的header，request header和response header中有些域是有对应关系的，就放在一起讲解
+### 缓存相关
+* **If-Modified-Since和Last-Modified**：If-Modified-Since的值是浏览器端缓存内容的最后修改时间，Last-Modified的值服务器端资源的最后修改时间，If-Modified-Since的值发送到服务器去，服务器会把这个时间与服务器上实际文件的Last-Modified的值进行对比。如果时间一致，那么返回304，客户端就直接使用本地缓存文件。如果时间不一致，就会返回200和新的文件内容。客户端接到之后，会丢弃旧文件，把新文件缓存起来，并显示在浏览器中。
+
+  例子：If-Modified-Since: Thu, 03 Nov 2016 14:54:11 GMT & Last-Modified: Thu, 03 Nov 2016 14:54:11 GMT
+* **If-None-Match和Etag**：Etag是服务器端对于某个资源的某个特定版本的一个标识符，浏览器初次请求某个资源时，服务器http响应头中会添加一个Etag信息，当浏览器再次请求该资源时，会在request header中加入If-None-Match，其值就是之前收到的Etag值，如果服务器验证资源的ETag没有改变（该资源没有更新），将返回一个304状态告诉客户端使用本地缓存文件。否则将返回200状态和新的资源和Etag。
+
+  例子：If-None-Match: W/"162c-1582aaed638" & Etag: W/"162c-1582aaed638"
+
+### 客户端相关
+* **Accept**：规定请求可以接受的媒体类型，例子：Accept: text（大类）/html（小类），代表可以接受的响应内容类型为html
+* **Accept-Encoding**：接受的编码方法，通常指定压缩方法，是否支持压缩，支持什么压缩方法，例子：Accept-Encoding: gzip, deflate
+* **Accept-Language**：接受的语言，例子：Accept-Language: zh-CN
+* **User-Agent**：用户代理，告诉HTTP服务器， 客户端使用的操作系统和浏览器的名称和版本，
+
+  例子：Mozilla/5.0 (Windows NT 10.0; rv:49.0) Gecko/20100101 Firefox/49.0
+
+* **Content-Type和Content-Length**：只用于响应头或者POST请求的请求头，Content-Type表示请求的
 
 
 http消息的结构，fiddler……
