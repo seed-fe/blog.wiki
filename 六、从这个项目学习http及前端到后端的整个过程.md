@@ -25,7 +25,7 @@
 
 * **path 路径**： 访问资源的路径，对应后端路由控制部分代码index.js中定义的路径
 
-* **query-string 查询字符串**： 发送给http服务器的数据，用get请求发送的数据会在这一部分显示，比如我对登录表单用户名部分的表单验证，用ajax发送了http请求验证用户名是否存在：http://demo-bootstrap-blog.herokuapp.com/validate?name=zzl，后面的？name=zzl部分就是了。以“?”字符为起点，每个参数以“&”隔开，再以“=”分开参数名称与数据.
+* **query-string 查询字符串**： 发送给http服务器的数据，用get请求发送的数据会在这一部分显示，比如我对登录表单用户名部分的表单验证，用ajax发送了http请求验证用户名是否存在：`http://demo-bootstrap-blog.herokuapp.com/validate?name=zzl`后面的？name=zzl部分就是了。以“?”字符为起点，每个参数以“&”隔开，再以“=”分开参数名称与数据.
 
 * **anchor 锚**： 锚，用来定位到页面中的特定地方，比如这个项目页脚部分back to top的链接
 
@@ -201,8 +201,9 @@ HTTP/1.1中定义了5类状态码， 状态码由三位数字组成，第一个�
 * **500 Internal Server Error**：  服务器发生了不可预期的错误，这个一般在会在服务器的程序码出错时发生
 
 ## http请求头和响应头详解
-request line和response line部分给出的只是请求和响应最最基本的信息，我们还需要了解请求头和响应头部分的内容
-使用Fiddler 能很方便的查看Request（Response） header, 点击Inspectors tab ->Request（Response） tab-> headers
+request line和response line部分给出的只是请求和响应最最基本的信息，我们还需要了解请求头和响应头部分的内容。
+
+使用Fiddler 能很方便的查看Request（Response） header, 点击Inspectors tab ->Request（Response） tab-> headers可以看到分类整理过的头域，这里以上面提到过的刷新项目主页返回304响应的例子来一一讲解
 
 
 
