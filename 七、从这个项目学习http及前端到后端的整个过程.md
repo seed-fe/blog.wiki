@@ -207,7 +207,7 @@ request line和response line部分给出的只是请求和响应最最基本的�
 
 这里还是介绍一些常用的header，request header和response header中有些域是有对应关系的，就放在一起讲解
 ### 缓存相关
-* **If-Modified-Since和Last-Modified**：If-Modified-Since的值是浏览器端缓存内容的最后修改时间，Last-Modified的值服务器端资源的最后修改时间，If-Modified-Since的值发送到服务器去，服务器会把这个时间与服务器上实际文件的Last-Modified的值进行对比。如果时间一致，那么返回304，客户端就直接使用本地缓存文件。如果时间不一致，就会返回200和新的文件内容。客户端接到之后，会丢弃旧文件，把新文件缓存起来，并显示在浏览器中。
+* **If-Modified-Since和Last-Modified**：If-Modified-Since的值是浏览器端缓存内容的最后修改时间，属于请求头，Last-Modified的值服务器端资源的最后修改时间，属于响应头，If-Modified-Since的值发送到服务器去，服务器会把这个时间与服务器上实际文件的Last-Modified的值进行对比。如果时间一致，那么返回304，客户端就直接使用本地缓存文件。如果时间不一致，就会返回200和新的文件内容。客户端接到之后，会丢弃旧文件，把新文件缓存起来，并显示在浏览器中。
 
   例子：If-Modified-Since: Thu, 03 Nov 2016 14:54:11 GMT & Last-Modified: Thu, 03 Nov 2016 14:54:11 GMT
 * **If-None-Match和Etag**：Etag是服务器端对于某个资源的某个特定版本的一个标识符，浏览器初次请求某个资源时，服务器http响应头中会添加一个Etag信息，当浏览器再次请求该资源时，会在request header中加入If-None-Match，其值就是之前收到的Etag值，如果服务器验证资源的ETag没有改变（该资源没有更新），将返回一个304状态告诉客户端使用本地缓存文件。否则将返回200状态和新的资源和Etag。
@@ -215,14 +215,64 @@ request line和response line部分给出的只是请求和响应最最基本的�
   例子：If-None-Match: W/"162c-1582aaed638" & Etag: W/"162c-1582aaed638"
 
 ### 客户端相关
-* **Accept**：规定请求可以接受的媒体类型，例子：Accept: text（大类）/html（小类），代表可以接受的响应内容类型为html
-* **Accept-Encoding**：接受的编码方法，通常指定压缩方法，是否支持压缩，支持什么压缩方法，例子：Accept-Encoding: gzip, deflate
-* **Accept-Language**：接受的语言，例子：Accept-Language: zh-CN
+* **Accept**：规定请求可以接受的媒体类型，例子：Accept: text（大类）/html（子类），代表可以接受的响应内容类型为html
+* **Accept-Encoding和Content-Encoding**：Accept-Encoding表示接受的编码方法，通常指定压缩方法，是否支持压缩，支持什么压缩方法，Content-Encoding表示WEB服务器表明自己使用了什么压缩方法（gzip，deflate）压缩响应中的对象。
+  
+  例子：Accept-Encoding: gzip, deflate/Content-Encoding: gzip
+
+* **Accept-Language和Content-Language**：请求接受的语言和响应数据的语言，例子：Accept-Language: zh-CN
 * **User-Agent**：用户代理，告诉HTTP服务器， 客户端使用的操作系统和浏览器的名称和版本，
 
   例子：Mozilla/5.0 (Windows NT 10.0; rv:49.0) Gecko/20100101 Firefox/49.0
 
-* **Content-Type和Content-Length**：只用于响应头或者POST请求的请求头，Content-Type表示请求的
+### Entity头域
+* **Content-Type和Content-Length**：只用于响应头或者POST请求的请求头，Content-Type表示请求体或者响应体内容的MIME类型（互联网媒体类型），Content-Length则表示请求体或者响应体内容的长度，以字节为单位，每个字符都是一个字节。
+
+  例子：在这个项目里，输入用户名和密码，提交登录表单会发送一个请求体为用户名和密码的POST请求，服务器返回一个302 found的响应，页面跳转到/index路径下，在fiddler中看请求头和响应头的这两个域分别为:
+  ```
+  //请求头
+  Content-Type: application/x-www-form-urlencoded
+  Content-Length: 28
+  -----------------------------------------------
+  //响应头
+  Content-Type: text/html; charset=utf-8
+  Content-Length: 56
+  ```
+  其中请求头Content-Type中application代表POST请求体以二进制发送，x-www-form-urlencoded代表是使用HTTP的POST方法提交的表单。
+
+### Miscellaneous 头域
+* **Referer**：提供了Request的上下文信息的服务器，告诉服务器我是从哪个链接过来的
+
+    例子：比如上面登录后跳转到/index路径的请求头中Referer: http://demo-bootstrap-blog.herokuapp.com/。
+
+* **Server**:源服务器处理请求的软件的信息，例子：Server: Cowboy，Cowboy是Erlang编写的WebServer
+* **X-Powered-By**：表示网站是用什么技术开发的，例子：X-Powered-By: Express
+
+### Location头域
+* **Location**：指定一个url，重定向到这个url，例子：还是以前面的登录跳转的302响应为例，Location: /index
+
+
+
+### Transport 头域
+* **Connection**：连接类型，请求头和响应头中都有
+
+  Connection: keep-alive   当一个网页打开完成后，客户端和服务器之间用于传输HTTP数据的TCP连接不会关闭，如果客户端再次访问这个服务器上的网页，会继续使用这一条已经建立的连接
+
+  Connection: close  代表一个Request完成后，客户端和服务器之间用于传输HTTP数据的TCP连接会关闭， 当客户端再次发送Request，需要重新建立TCP连接。
+
+* **Host**：用于指定被请求资源的Internet主机和端口号，它通常从HTTP URL中提取出来的
+
+  例子：Host: demo-bootstrap-blog.herokuapp.com，此处使用缺省端口号80
+
+### Cache头域
+* **Date**：此条消息被发送时的日期和时间，例子：Date: Tue, 08 Nov 2016 12:44:35 GMT
+* **Expires**：指定一个日期/时间，超过该时间则认为此回应已经过期，浏览器会在指定过期时间内使用本地缓存
+
+  例子：Expires: Sat, 05 Nov 2016 21:51:32 GMT
+
+### Cookie相关
+这部分打算放到第八篇里讲
+### 
 
 
 http消息的结构，fiddler……
@@ -251,7 +301,9 @@ http消息的结构，fiddler……
 1. [统一资源定位符-wiki](https://zh.wikipedia.org/wiki/%E7%BB%9F%E4%B8%80%E8%B5%84%E6%BA%90%E5%AE%9A%E4%BD%8D%E7%AC%A6)
 1. [互联网协议入门（二）](http://www.ruanyifeng.com/blog/2012/06/internet_protocol_suite_part_ii.html)
 1. [互联网协议入门（一）](http://www.ruanyifeng.com/blog/2012/05/internet_protocol_suite_part_i.html)
-1. [HTTP协议详解](http://www.kuqin.com/web/20121216/333944.html#source)
+1. [HTTP协议详解](http://xiaotank.blog.51cto.com/2461521/1191420)
 1. [Windows netstat 查看端口、进程占用](http://ywsm.iteye.com/blog/510670)
 1. [OSI模型-wiki](https://zh.wikipedia.org/wiki/OSI%E6%A8%A1%E5%9E%8B)
 1. [Fiddler工具使用](http://www.imooc.com/learn/37)
+1. [HTTP头字段列表](https://zh.wikipedia.org/wiki/HTTP%E5%A4%B4%E5%AD%97%E6%AE%B5%E5%88%97%E8%A1%A8)
+1. [多用途互联网邮件扩展（MIME）](https://zh.wikipedia.org/wiki/%E5%A4%9A%E7%94%A8%E9%80%94%E4%BA%92%E8%81%AF%E7%B6%B2%E9%83%B5%E4%BB%B6%E6%93%B4%E5%B1%95)
