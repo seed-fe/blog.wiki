@@ -1,7 +1,7 @@
 结合这个项目可以学习一些http协议的基本知识。
 ## 用firebug查看http请求和响应信息
 
-项目已经部署到了heroku，在浏览器地址栏输入：[http://demo-bootstrap-blog.herokuapp.com/](http://demo-bootstrap-blog.herokuapp.com/)，就打开了主页，打开firebug的网络面板，可以看到如下：
+项目已经部署到了heroku，在Firefox浏览器中打开firebug，在地址栏中输入：[http://demo-bootstrap-blog.herokuapp.com/](http://demo-bootstrap-blog.herokuapp.com/)，就打开了主页，在firebug的网络面板，可以看到如下：
 
 ![firebug网络面板显示http请求](https://github.com/seed-fe/blog/blob/final/public/images/N_blog_http_firebug.png)
 
@@ -173,7 +173,7 @@ Via: 1.1 vegur
 
 GET和POST是我们最常用的两种请求方法，它们有几点不同：
 
-* GET请求是为了从服务器获取内容，在需要提交数据的情况下，提交的数据会作为querystring放在URL之后，以?分割URL和querystring，querystring也只是为了获取内容所发送的参数；POST方法是为了向服务器发送内容（比如表单），会把提交的数据放在HTTP包的request body中。
+* **GET请求是为了从服务器获取内容**，在需要提交数据的情况下，提交的数据会作为querystring放在URL之后，以?分割URL和querystring，querystring也只是为了获取内容所发送的参数；**POST请求是为了向服务器发送内容**（比如表单），会把提交的数据放在HTTP包的request body中。
 * GET提交的数据大小有限制（因为浏览器对URL的长度有限制），而POST方法提交的数据没有限制。
 * 在express框架中，对于GET请求的参数'?xxxx=',使用`req.query.xxxxx`方法获得；对于POST请求的参数，使用`req.body.xxxxx`方法获得
 * GET方式提交数据，会带来安全问题，比如一个登录页面，通过GET方式提交数据时，用户名和密码将出现在URL上，如果页面可以被缓存或者其他人可以访问这台机器，就可以从历史记录获得该用户的账号和密码。
