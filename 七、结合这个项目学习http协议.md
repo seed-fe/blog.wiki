@@ -271,7 +271,7 @@ request line和response line部分给出的只是请求和响应最最基本的�
   例子：Expires: Sat, 05 Nov 2016 21:51:32 GMT
 
 ### Cookie相关
-这部分打算放到第八篇里讲
+这部分打算放到[第八篇](https://github.com/seed-fe/blog/wiki/%E5%85%AB%E3%80%81cookie%E5%9C%A8%E8%BF%99%E4%B8%AA%E9%A1%B9%E7%9B%AE%E4%B8%AD%E7%9A%84%E5%BA%94%E7%94%A8)里讲
 ***
 ## 参考资料
 
