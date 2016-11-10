@@ -37,16 +37,18 @@ app.use(session({
 ```
 上述代码中的cookie项即是用来存储sessionID的，在express-session这个中间件中，存储sessionID的cookie的名字是connet.sid。
 
-还是打开这个项目的网址`http://demo-bootstrap-blog.herokuapp.com/`，然后登陆，用fiddler或者firebug可以看到request header和response header部分分别有如下头域：
+还是打开这个项目的网址`http://demo-bootstrap-blog.herokuapp.com/`，然后登陆，用fiddler或者firebug可以看到`/login`这个POST请求的response header部分有如下头域：
 ```
-//request header
-Cookie: connect.sid=s%3AQUnpPozW5wPDOMgtU2C-Ouw3Y5NFs3kw.KdfFrF0rEGMTe4vHiqFMpOAYMAdGidl4drUfpdATtRk
-//response header
-Set-Cookie: connect.sid=s%3A_oc7hMao5os_t7_6UYGvCEYrz8T0TQkX.btUhVBzGU7CFeELGTmpYH9PguDl%2B%2BjGnvszGtywo3T8; Path=/; Expires=Sat, 10 Dec 2016 14:07:27 GMT; HttpOnly
+Set-Cookie: connect.sid=s%3AIoelz0ok49NS6GmWfu3irUj3dqBy7XU9.LKB%2BH38XHSnLKyYLk5oGLgyKLYHR4Nr5IGOIC6m2Oeg; Path=/; Expires=Sat, 10 Dec 2016 14:35:44 GMT; HttpOnly
 ```
-可以看到当初次访问网站的时候，http响应中包含了`Set-Cookie`头域，
+当登录网站的时候，服务端就创建了一个session，把sessionID存在connect.sid这一cookie值中，然后并通过Set-Cookie这个响应头把sessionID发回给浏览器，接着跳转到/index路径，在`/index`这个GET请求的request header部分可以看到
+```
+Cookie: connect.sid=s%3AIoelz0ok49NS6GmWfu3irUj3dqBy7XU9.LKB%2BH38XHSnLKyYLk5oGLgyKLYHR4Nr5IGOIC6m2Oeg
+```
+也就是说，浏览器又通过这个http请求把刚才收到的cookie值也就是sessionID发回给了服务器，服务器就能识别出这个http请求还是同一个用户的会话。
 
-http协议的无状态性，session和cookie的概念，后端代码中cookie和session部分
+创建了会话之后，就可以通过req.session 获取当前用户的会话对象，比如这个项目中，用户注册或者登陆以后就把user对象存到req.session.user中，登出时则`req.session.user = null;`，从而可以通过req.session.user判断用户的登录状态，控制用户访问页面的权限。
+
 
 ***
 ## 参考资料
