@@ -251,7 +251,11 @@ request line和response line部分给出的只是请求和响应最最基本的�
 ### Location头域
 * **Location**：响应头，指定一个url，重定向到这个url，例子：还是以前面的登录跳转的302响应为例，Location: /index
 
+### Cache头域
+* **Date**：响应头，此条消息被发送时的日期和时间，例子：Date: Tue, 08 Nov 2016 12:44:35 GMT
+* **Expires**：响应头，指定一个日期/时间，超过该时间则认为此回应已经过期，浏览器会在指定过期时间内使用本地缓存
 
+  例子：Expires: Sat, 05 Nov 2016 21:51:32 GMT
 
 ### Transport 头域
 * **Connection**：连接类型，请求头和响应头中都有。
@@ -263,12 +267,6 @@ request line和response line部分给出的只是请求和响应最最基本的�
 * **Host**：请求头，用于指定被请求资源所在服务器的域名(用于虚拟主机 )和端口号，Web上的一台主机可以存在多个域，有了Host这个请求头就避免了多个域名指向同一个IP地址产生的混淆，而且有了这个域名，在request line部分请求资源的路径就可以用相对路径了。
 
   例子：Host: demo-bootstrap-blog.herokuapp.com，此处使用缺省端口号80
-
-### Cache头域
-* **Date**：响应头，此条消息被发送时的日期和时间，例子：Date: Tue, 08 Nov 2016 12:44:35 GMT
-* **Expires**：响应头，指定一个日期/时间，超过该时间则认为此回应已经过期，浏览器会在指定过期时间内使用本地缓存
-
-  例子：Expires: Sat, 05 Nov 2016 21:51:32 GMT
 
 ### Cookie相关
 这部分打算放到[第八篇](https://github.com/seed-fe/blog/wiki/%E5%85%AB%E3%80%81cookie%E5%9C%A8%E8%BF%99%E4%B8%AA%E9%A1%B9%E7%9B%AE%E4%B8%AD%E7%9A%84%E5%BA%94%E7%94%A8)里讲
