@@ -1,7 +1,7 @@
 在[第七篇](https://github.com/seed-fe/blog/wiki/%E4%B8%83%E3%80%81%E7%BB%93%E5%90%88%E8%BF%99%E4%B8%AA%E9%A1%B9%E7%9B%AE%E5%AD%A6%E4%B9%A0http%E5%8D%8F%E8%AE%AE)中介绍了http协议的基本知识，这一篇来讲一下cookie这个http协议中的重要概念，还是结合这个项目实际看看这个项目中如何应用了cookie。
 
 ## 会话（Session）
-要理解cookie的作用，首先要了解_会话_的概念。
+要理解cookie的作用，首先要了解**会话**的概念。
 > 会话是一种持久的网络协议，用于完成服务器和客户端之间的一些交互行为。会话是一个比连接粒度更大的概念，一次会话可能包含多次连接，每次连接都被认为是会话的一次操作。
 
 在Web中，Session是指一个用户与网站服务器进行一系列交互的持续时间，通常指从注册进入系统到注销退出系统之间所经过的时间，以及在这段时间内进行的操作，还有，服务器端为保存用户状态开辟的存储空间。
@@ -27,7 +27,7 @@ app.use(session({
   resave: false,
   saveUninitialized: false,
   key: settings.db,//cookie name
-  cookie: {maxAge: 1000 * 60 * 60 * 24 * 30},//30 days，cookie 的生存期，毫秒为单位
+  cookie: {maxAge: 1000 * 60 * 60 * 24 * 30},//30 days，cookie 的生存期，毫秒为单位，过期后cookie的sessionID就自动删除了
   // store选项设置会话存储实例
   // 设置它的 store 参数为 MongoStore 实例，把会话信息存储到数据库中，以避免丢失
   store: new MongoStore({
@@ -39,17 +39,15 @@ app.use(session({
 
 还是打开这个项目的网址`http://demo-bootstrap-blog.herokuapp.com/`，然后登陆，用fiddler或者firebug可以看到`/login`这个POST请求的response header部分有如下头域：
 ```
-Set-Cookie: connect.sid=s%3AIoelz0ok49NS6GmWfu3irUj3dqBy7XU9.LKB%2BH38XHSnLKyYLk5oGLgyKLYHR4Nr5IGOIC6m2Oeg; Path=/; Expires=Sat, 10 Dec 2016 14:35:44 GMT; HttpOnly
+Set-Cookie: connect.sid=s%3AIoelz0ok49NS6GmWfu3irUj***7XU9.LKB%2BH38XHSnLKyYLk5oGLgyKLYHR4Nr5IGOIC6m2Oeg; Path=/; Expires=Sat, 10 Dec 2016 14:35:44 GMT; HttpOnly
 ```
-当登录网站的时候，服务端就创建了一个session，把sessionID存在connect.sid这一cookie值中，然后并通过Set-Cookie这个响应头把sessionID发回给浏览器，接着跳转到/index路径，在`/index`这个GET请求的request header部分可以看到
+当登录网站的时候，服务端就创建了一个session，把sessionID存在connect.sid这一cookie值中，然后通过Set-Cookie这个响应头把sessionID发回给浏览器，接着跳转到/index路径，在`/index`这个GET请求的request header部分可以看到
 ```
-Cookie: connect.sid=s%3AIoelz0ok49NS6GmWfu3irUj3dqBy7XU9.LKB%2BH38XHSnLKyYLk5oGLgyKLYHR4Nr5IGOIC6m2Oeg
+Cookie: connect.sid=s%3AIoelz0ok49NS6GmWfu3irUj***7XU9.LKB%2BH38XHSnLKyYLk5oGLgyKLYHR4Nr5IGOIC6m2Oeg
 ```
-也就是说，浏览器又通过这个http请求把刚才收到的cookie值也就是sessionID发回给了服务器，服务器就能识别出这个http请求还是同一个用户的会话。
+也就是说，浏览器通过cookie把这个sessionID存了下来，又通过这个http请求把刚才收到的cookie值也就是sessionID发回给了服务器，服务器就能识别出这个http请求还是同一个用户的会话。
 
-创建了会话之后，就可以通过req.session 获取当前用户的会话对象，比如这个项目中，用户注册或者登陆以后就把user对象存到req.session.user中，登出时则`req.session.user = null;`，从而可以通过req.session.user判断用户的登录状态，控制用户访问页面的权限。
-
-
+创建了会话之后，就可以通过req.session 获取当前用户的会话对象（这个对象是存在服务端数据库中的），比如这个项目中，用户注册或者登陆以后就把user对象存到req.session.user中，登出时则`req.session.user = null;`，从而可以通过req.session.user判断用户的登录状态，控制用户访问页面的权限。
 ***
 ## 参考资料
 1. Node.js开发指南
