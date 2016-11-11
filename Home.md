@@ -8,4 +8,4 @@ Welcome to the wiki!
 * 从前端到后端的整个过程，重点讲解http协议，tcp/ip
 * bug记录
 
-原始项目的[wiki](https://github.com/nswbmw/N-blog/wiki)部分已经对后端express框架进行了较详细的讲解，我目前对后端、数据库、node.js和express的了解还很粗浅，所以我这里就不再详述，只简单讲讲和他不一样的地方。主要是前端的样式和前端表单验证。
+原始项目的[wiki](https://github.com/nswbmw/N-blog/wiki)部分已经对后端express框架进行了较详细的讲解，所以我这里就不再详述，只简单讲讲和他不一样的地方。主要是前端的样式和前端表单验证。
