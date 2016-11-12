@@ -13,7 +13,7 @@
 ## Bootstrap的基本使用
 在没有学过LESS和SASS的情况下，我在开发阶段是直接下载编译并压缩后的 CSS、JavaScript文件使用，如果要学习源码和更准确地进行样式的覆盖，可以先用未压缩的bootstrap.css文件，这样可以在firebug里快速定位某个元素的样式在css源码的什么位置。实际上线用到生产环境中后，为了优化文件加载速度，可以用CDN，关于CDN的概念和优势我总结了一下，放在了慕课网的一篇手记中[CDN——到底用还是不用？](http://www.imooc.com/article/13673)
 ## Bootstrap基本知识
-1. HTML5 文档类型
+1. ### HTML5 文档类型
 
   Bootstrap 使用到的某些 HTML 元素和 CSS 属性需要将页面设置为 HTML5 文档类型。项目中的每个页面都要参照下面的格式进行设置：
   ```
@@ -24,14 +24,14 @@
   ```
   这里html标签的lang属性是为了给语音工具和翻译工具帮助，告诉它们应当怎么去发音和翻译。上面的zh代表语言大类是中文，语言分区是大陆，[更详细的语言列表](https://msdn.microsoft.com/en-us/library/ms533052(v=vs.85).aspx)
 
-2. 移动设备优先
+2. ### 移动设备优先
   Bootstrap 是移动设备优先的
 
   需要在 `<head>` 之中添加 viewport 元数据标签：
 
   `<meta name="viewport" content="width=device-width, initial-scale=1">`
   这个viewport元标签以前没见过，它是干嘛的呢，我google了一下，找到一些资料，还是把自己学到的总结成手记放到了慕课网上：[对viewport元标签的理解](http://www.imooc.com/article/13621)，简单的说，viewport元标签是为了使针对移动设备Ideal viewport而设计的页面在移动浏览器中能够以没有横向滚动条且大小可读的理想形式展现。
-1. 布局容器
+1. ### 布局容器
 
   Bootstrap 需要为页面内容和栅格系统包裹一个div作为布局容器，提供了两个作此用处的类：
 
@@ -78,7 +78,7 @@
   ```
   也就是说container类在浏览器viewport宽度768~992px区间宽度固定为750px，在992~1200px区间宽度宽度固定为970px，大于1200px的时候宽度固定为1170px，所以container类在viewport大于768px的时候会有变化的左右margin，而container-fluid类没有媒体查询设置，所以始终是100%宽度，没有左右margin。
 
-1. 栅格系统
+1. ### 栅格系统
 
   有了布局容器后，你的内容就可以放在布局容器中，bootstrap通过栅格系统进行排版布局。
 
