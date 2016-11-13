@@ -216,7 +216,7 @@ request line和response line部分给出的只是请求和响应最最基本的�
 
 ### 客户端相关
 * **Accept**：请求头，规定请求可以接受的媒体类型，例子：Accept: text（大类）/html（子类），代表可以接受的响应内容类型为html
-* **Accept-Encoding和Content-Encoding**：Accept-Encoding表示接受的编码方法，通常指定压缩方法，是否支持压缩，支持什么压缩方法，是请求头，Content-Encoding表示WEB服务器表明自己使用了什么压缩方法（gzip，deflate）压缩响应体中的内容，属于响应头。
+* **Accept-Encoding和Content-Encoding**：Accept-Encoding表示接受的编码方法，通常指定压缩方法，是否支持压缩，支持什么压缩方法，是请求头，Content-Encoding表示WEB服务器表明自己使用了什么压缩方法（gzip，deflate）压缩响应体中的内容，属于响应头。详见[九、使用compression中间件对响应体内容进行压缩](https://github.com/seed-fe/blog/wiki/%E4%B9%9D%E3%80%81%E4%BD%BF%E7%94%A8compression%E4%B8%AD%E9%97%B4%E4%BB%B6%E5%AF%B9%E5%93%8D%E5%BA%94%E4%BD%93%E5%86%85%E5%AE%B9%E8%BF%9B%E8%A1%8C%E5%8E%8B%E7%BC%A9)
   
   例子：Accept-Encoding: gzip, deflate & Content-Encoding: gzip
 
