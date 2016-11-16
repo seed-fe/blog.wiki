@@ -58,6 +58,8 @@ Cookie: connect.sid=s%3AIoelz0ok49NS6GmWfu3irUj***7XU9.LKB%2BH38XHSnLKyYLk5oGLgy
   首先要把之前存下来的持久cookie删掉，在firebug里的cookie面板里相应的cookie上点击鼠标右键然后在弹出的菜单里选择删除，或者在`菜单栏→工具→页面信息→安全→查看cookie`也可以删除当前页面网站的cookie，然后登出，ctrl+F5强制刷新页面，这时在firebug的cookie面板里可以看到是没有cookie的，接着登录，再看cookie面板，就能看到cookie了，并且过期时间一栏显示的不再是具体日期，而是**“会话”**，接着我登出，相同的cookie还是存在，接着我关闭标签页，然后再新建标签页，打开`http://demo-bootstrap-blog.herokuapp.com/`，发现相同的cookie还是存在，最后我关闭浏览器，然后再重新打开浏览器，打开`http://demo-bootstrap-blog.herokuapp.com/`，再看cookie一栏，发现cookie没有了，这就说明上面的cookie就是一个临时的会话cookie，关闭浏览器以后会话cookie就被删除了。
 
 在这个项目里我使用了持久cookie，这样用户关闭浏览器之后，再打开浏览器访问这个项目网站就能继续之前的会话了。
+
+PS：这里也可以实现一个记住我的功能，只要添加一个记住我的CheckBox，然后勾选了记住我就把cookie设为持久的，没有勾选就设为会话的，目前项目中只用了持久的，也就是默认了记住我。
 ***
 ## 参考资料
 1. Node.js开发指南
