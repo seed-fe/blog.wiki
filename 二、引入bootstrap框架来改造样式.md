@@ -53,7 +53,7 @@
   ```
   `.container-fluid`类的宽度为100%浏览器窗口大小，且没有margin。
 
-  两类容器都有左右各15px的内边距，浏览器宽度小鱼768px的时候两者效果是相同的。
+  两类容器都有左右各15px的内边距，浏览器宽度小于768px的时候两者效果是相同的。
   
   这两者的区别我一开始没有深究，这里参考了一些资料：[Bootstrap中container与container-fluid的区别](http://www.jianshu.com/p/a91f4cc4a7cb)、[bootstrap中container类和container-fluid类的区别 ](http://blog.csdn.net/sinat_27088253/article/details/50985432)、[bootstrap中container跟container-fluid的样式是一样的，为什么要分开写？](https://www.zhihu.com/question/31269162)和[演示demo（改变浏览器宽度即可见）](http://zqhong.qiniudn.com/2014/12/15/the-distinguish-between-container-and-container-fluid-in-bootstrap/)
 
@@ -76,7 +76,7 @@
     }
   }
   ```
-  也就是说container类在浏览器viewport宽度768~992px区间宽度固定为750px，在992~1200px区间宽度宽度固定为970px，大于1200px的时候宽度固定为1170px，所以container类在viewport大于768px的时候会有变化的左右margin，而container-fluid类没有媒体查询设置，所以始终是100%宽度，没有左右margin。
+  也就是说container类在浏览器viewport宽度小于768px时是100%宽度，在768~992px区间宽度固定为750px，在992~1200px区间宽度宽度固定为970px，大于1200px的时候宽度固定为1170px，所以container类在viewport大于768px的时候会有变化的左右margin，而container-fluid类没有媒体查询设置，所以始终是100%宽度，没有左右margin。
 
 1. ### 栅格系统
 
